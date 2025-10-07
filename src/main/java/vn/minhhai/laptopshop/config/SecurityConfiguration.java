@@ -78,7 +78,10 @@ public class SecurityConfiguration {
                         .loginPage("/auth/login")
                         .defaultSuccessUrl("/")
                         .failureUrl("/auth/login?error")
-                        //  chưa có hành động chuyển hướng trong CustomSuccessHandler nên sẽ bị đứng khi login thành công 
+                        // //  chưa có hành động chuyển hướng trong CustomSuccessHandler nên sẽ bị đứng khi login thành công
+                        // // Custom lại chỉ khi muốn là xác thực đăng nhập là user thì chuyển hướng về giao diện user,
+                        // // là admin thì chuyển hướng về giao diện admin
+                        // // Nhưng chua làm hành động chuyển hướng ở trong custom nên sẽ bị đứngđứng
                         // .successHandler(myAuthenticationSuccessHandler()) 
                         .permitAll())
                 .logout(formLogout -> formLogout
